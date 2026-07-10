@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTÓMATA — Casa restauradora de autómatas · Est. 1889</title>
+<meta name="description" content="Devolvemos la cuerda a las máquinas que soñaban. Restauración de autómatas antiguos: pájaros cantores, escribanos, bailarinas de caja musical.">
+<meta property="og:title" content="AUTÓMATA — Casa restauradora · Est. 1889">
+<meta property="og:description" content="El retrato del taller se deja ver por dentro: pasa el cursor y mira debajo de la porcelana.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='84' fill='%23c9973f'>⚙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..600;1,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="barra-marca" href="#">AUTÓMATA<span>Est. 1889</span></a>
+  <nav class="barra-nav" aria-label="Secciones">
+    <a href="#radiografia">El retrato</a>
+    <a href="#piezas">Piezas</a>
+    <a href="#taller">El taller</a>
+  </nav>
+  <a class="barra-cta" href="#valoracion">Valoración</a>
+</header>
+
+<main>
+
+  <!-- ============ HERO: el conserje que te sigue con la mirada ============ -->
+  <section id="hero">
+    <div class="hero-texto">
+      <p class="kicker">Casa restauradora de autómatas · Centro Histórico, CDMX</p>
+      <h1>Devolvemos<br>la cuerda a las<br><em>máquinas que soñaban</em></h1>
+      <p class="bajada">Desde 1889 despertamos pájaros cantores, escribanos y bailarinas
+      que llevaban un siglo detenidos. Cuatro generaciones de relojeros; la misma mesa.</p>
+      <p class="hero-nota">El conserje te está mirando. Muévete: él no ha dejado de seguirte
+      desde que llegaste.</p>
+    </div>
+    <div class="hero-busto" aria-label="Autómata conserje que sigue tu cursor con la mirada">
+      <svg id="busto" viewBox="0 0 420 520" role="img">
+        <defs>
+          <radialGradient id="fondoVel" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#3d1319"/>
+            <stop offset="100%" stop-color="#1a080b"/>
+          </radialGradient>
+          <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8c987"/>
+            <stop offset="45%" stop-color="#c9973f"/>
+            <stop offset="100%" stop-color="#8a5f22"/>
+          </linearGradient>
+          <linearGradient id="latonOsc" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a87c33"/>
+            <stop offset="100%" stop-color="#6b4a1a"/>
+          </linearGradient>
+          <radialGradient id="porcelana" cx="42%" cy="34%" r="80%">
+            <stop offset="0%" stop-color="#f4ead7"/>
+            <stop offset="70%" stop-color="#e3d3b8"/>
+            <stop offset="100%" stop-color="#c9b394"/>
+          </radialGradient>
+          <radialGradient id="iris" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffd98a"/>
+            <stop offset="55%" stop-color="#d98e2b"/>
+            <stop offset="100%" stop-color="#7a4a10"/>
+          </radialGradient>
+          <radialGradient id="terciopelo" cx="50%" cy="0%" r="120%">
+            <stop offset="0%" stop-color="#5e1b24"/>
+            <stop offset="100%" stop-color="#2e0d12"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="210" cy="250" r="205" fill="url(#fondoVel)"/>
+
+        <!-- hombros -->
+        <path d="M60 520 Q70 420 150 398 L270 398 Q350 420 360 520 Z" fill="url(#terciopelo)" stroke="#6b2530" stroke-width="1.5"/>
+        <path d="M150 398 L270 398 L262 432 Q210 448 158 432 Z" fill="url(#latonOsc)"/>
+        <circle cx="170" cy="416" r="4" fill="#e8c987"/>
+        <circle cx="250" cy="416" r="4" fill="#e8c987"/>
+
+        <!-- cuello -->
+        <g id="cuello">
+          <rect x="182" y="352" width="56" height="18" rx="9" fill="url(#latonOsc)"/>
+          <rect x="178" y="368" width="64" height="18" rx="9" fill="url(#laton)"/>
+          <rect x="174" y="384" width="72" height="18" rx="9" fill="url(#latonOsc)"/>
+        </g>
+
+        <!-- cabeza (gira siguiendo el cursor) -->
+        <g id="cabeza">
+          <!-- placa trasera -->
+          <path d="M118 210 Q118 96 210 96 Q302 96 302 210 L302 268 Q302 366 210 366 Q118 366 118 268 Z" fill="url(#laton)" stroke="#7a5518" stroke-width="2"/>
+          <!-- orejas: discos -->
+          <g id="orejaIzq"><circle cx="118" cy="240" r="26" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="2"/><circle cx="118" cy="240" r="12" fill="url(#laton)"/><circle cx="118" cy="240" r="3.5" fill="#5c3d12"/></g>
+          <circle cx="302" cy="240" r="26" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="2"/>
+          <circle cx="302" cy="240" r="12" fill="url(#laton)"/>
+          <circle cx="302" cy="240" r="3.5" fill="#5c3d12"/>
+          <!-- llave de cuerda en la sien (gira sola) -->
+          <g id="llave" transform-origin="302 240">
+            <rect x="298" y="196" width="8" height="44" rx="3" fill="#e8c987"/>
+            <path d="M302 176 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M302 162 v28" fill="none" stroke="#e8c987" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <!-- cara de porcelana -->
+          <path d="M138 216 Q138 122 210 122 Q282 122 282 216 L282 262 Q282 348 210 348 Q138 348 138 262 Z" fill="url(#porcelana)" stroke="#b39a76" stroke-width="1.5"/>
+          <!-- fisura fina de porcelana -->
+          <path d="M162 150 q14 26 6 52 q-6 22 4 38" fill="none" stroke="#b39a76" stroke-width="1" opacity=".55"/>
+          <!-- tornillos de la placa facial -->
+          <circle cx="146" cy="200" r="3" fill="#8a6a3a"/><circle cx="274" cy="200" r="3" fill="#8a6a3a"/>
+          <circle cx="152" cy="308" r="3" fill="#8a6a3a"/><circle cx="268" cy="308" r="3" fill="#8a6a3a"/>
+          <!-- cejas -->
+          <g id="cejas">
+            <rect x="152" y="196" width="46" height="6" rx="3" fill="url(#latonOsc)"/>
+            <rect x="222" y="196" width="46" height="6" rx="3" fill="url(#latonOsc)"/>
+          </g>
+          <!-- ojos -->
+          <g id="ojoIzq">
+            <circle cx="175" cy="232" r="27" fill="#241407" stroke="url(#laton)" stroke-width="5"/>
+            <g class="iris"><circle cx="175" cy="232" r="13" fill="url(#iris)"/><circle cx="175" cy="232" r="5.5" fill="#1c0e02"/><circle cx="171" cy="227" r="3" fill="#fff" opacity=".85"/></g>
+            <rect class="parpado" x="146" y="203" width="58" height="58" rx="29" fill="url(#laton)"/>
+          </g>
+          <g id="ojoDer">
+            <circle cx="245" cy="232" r="27" fill="#241407" stroke="url(#laton)" stroke-width="5"/>
+            <g class="iris"><circle cx="245" cy="232" r="13" fill="url(#iris)"/><circle cx="245" cy="232" r="5.5" fill="#1c0e02"/><circle cx="241" cy="227" r="3" fill="#fff" opacity=".85"/></g>
+            <rect class="parpado" x="216" y="203" width="58" height="58" rx="29" fill="url(#laton)"/>
+          </g>
+          <!-- nariz -->
+          <path d="M210 244 l-8 26 h16 Z" fill="#cdb794" stroke="#b39a76" stroke-width="1"/>
+          <!-- boca: rejilla de fonógrafo -->
+          <g id="boca">
+            <rect x="180" y="292" width="60" height="26" rx="13" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="1.5"/>
+            <line x1="192" y1="299" x2="228" y2="299" stroke="#3a2708" stroke-width="2.5"/>
+            <line x1="188" y1="305" x2="232" y2="305" stroke="#3a2708" stroke-width="2.5"/>
+            <line x1="192" y1="311" x2="228" y2="311" stroke="#3a2708" stroke-width="2.5"/>
+          </g>
+        </g>
+      </svg>
+      <p class="busto-placa">CONSERJE Nº 1 · «BARTOLO» · EN SERVICIO DESDE 1893</p>
+    </div>
+  </section>
+
+  <!-- ============ RADIOGRAFÍA: mira debajo de la porcelana ============ -->
+  <section id="radiografia">
+    <div class="radio-texto">
+      <p class="kicker">El retrato del taller</p>
+      <h2>Debajo de la porcelana<br><em>siempre hay un reloj</em></h2>
+      <p>Ella es <strong>Constanza</strong>, autómata de salón de 1881, la primera pieza que restauró
+      esta casa. Acerca el cursor a su retrato: la luz del taller la atraviesa
+      y deja ver lo que lleva dentro.</p>
+      <p class="radio-pista">◐ Pasa el cursor sobre el retrato — o el dedo, si vienes de visita desde un teléfono.</p>
+    </div>
+    <figure class="radio-marco" id="lente-marco">
+      <img class="radio-base" src="assets/retrato.webp" alt="Retrato de Constanza, autómata de porcelana de 1881" decoding="async">
+      <img class="radio-xray" src="assets/mecanismo.webp" alt="" aria-hidden="true" decoding="async">
+      <div class="radio-lente" aria-hidden="true"></div>
+      <figcaption>«Constanza» · Autómata de salón · Francia, 1881 · Col. de la casa</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ PIEZAS RESTAURADAS ============ -->
+  <section id="piezas">
+    <p class="kicker centrado">Registro de piezas despertadas</p>
+    <h2 class="piezas-titulo">Volvieron a moverse<br>en esta mesa</h2>
+    <div class="fichas">
+      <article class="ficha">
+        <figure><img src="assets/pieza1.webp" alt="Pájaro cantor autómata en jaula de latón" loading="lazy" decoding="async"><span class="sello">DESPERTADO<br>MMXXV</span></figure>
+        <div class="ficha-datos">
+          <p class="ficha-num">Cat. Nº 0147</p>
+          <h3>Pájaro cantor</h3>
+          <dl>
+            <div><dt>Origen</dt><dd>Ginebra, 1874</dd></div>
+            <div><dt>Dormido</dt><dd>96 años</dd></div>
+            <div><dt>Trabajo</dt><dd>Fuelle nuevo, 14 levas talladas a mano</dd></div>
+          </dl>
+          <p class="ficha-nota">Canta 3 arias. La tercera nadie sabe de qué ópera es; la respetamos.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <figure><img src="assets/pieza2.webp" alt="Niño escribano autómata con pluma y papel" loading="lazy" decoding="async"><span class="sello">DESPERTADO<br>MMXXIV</span></figure>
+        <div class="ficha-datos">
+          <p class="ficha-num">Cat. Nº 0139</p>
+          <h3>El escribano</h3>
+          <dl>
+            <div><dt>Origen</dt><dd>Neuchâtel, 1774</dd></div>
+            <div><dt>Dormido</dt><dd>61 años</dd></div>
+            <div><dt>Trabajo</dt><dd>612 piezas, 2 años de restauración</dd></div>
+          </dl>
+          <p class="ficha-nota">Escribe 40 caracteres de corrido. Su primera frase al despertar: la misma de 1774.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <figure><img src="assets/pieza3.webp" alt="Bailarina autómata de caja musical" loading="lazy" decoding="async"><span class="sello">DESPERTADA<br>MMXXVI</span></figure>
+        <div class="ficha-datos">
+          <p class="ficha-num">Cat. Nº 0152</p>
+          <h3>La bailarina</h3>
+          <dl>
+            <div><dt>Origen</dt><dd>París, 1890</dd></div>
+            <div><dt>Dormida</dt><dd>34 años</dd></div>
+            <div><dt>Trabajo</dt><dd>Cilindro musical re-picado, tutú original conservado</dd></div>
+          </dl>
+          <p class="ficha-nota">Gira en 3/4. Si el vals suena triste no es defecto: así lo escribieron.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EL TALLER ============ -->
+  <section id="taller">
+    <div class="taller-int">
+      <p class="kicker">El método de la casa</p>
+      <h2>Cuatro reglas<br>desde 1889</h2>
+      <ol class="reglas">
+        <li><span>I</span><div><strong>Escuchar antes de abrir.</strong> Cada mecanismo cuenta dónde le duele si le das media vuelta de cuerda.</div></li>
+        <li><span>II</span><div><strong>Ninguna pieza nueva sin permiso.</strong> Lo que se pueda salvar, se salva; lo que se fabrique, se marca con el año.</div></li>
+        <li><span>III</span><div><strong>El alma no se pule.</strong> La pátina de un siglo no es suciedad: es biografía.</div></li>
+        <li><span>IV</span><div><strong>Despertar con público.</strong> La primera cuerda después de la restauración se da frente a la familia. Siempre hay lágrimas; a veces son nuestras.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ VALORACIÓN / CTA ============ -->
+  <section id="valoracion">
+    <div class="val-card">
+      <p class="kicker centrado">¿Heredaste una máquina dormida?</p>
+      <h2>Tráela a la mesa</h2>
+      <p class="val-nota">Valoración sin costo los primeros viernes de cada mes.
+      Si no la restauramos nosotros, te decimos quién sí — las máquinas primero.</p>
+      <a class="val-boton" href="#">Agendar valoración</a>
+      <p class="val-dir">Callejón del Reloj 11, Centro Histórico · Mar–Sáb 10:00–18:00</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <p class="pie-marca">AUTÓMATA</p>
+  <p class="pie-nota">Casa ficticia · Sitio 19 de 25 de la serie <em>Capacidades Extremas</em>.<br>
+  Diseñado y programado por <strong>Claude (Fable 5)</strong> de Anthropic. Fotografía: gpt-image-2 dirigido por Claude; el conserje es SVG dibujado a mano.<br>
+  <a href="guide/">→ Cómo se hizo: la mirada que te sigue y los rayos X del cursor</a></p>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

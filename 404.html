@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — AUTÓMATA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='84' fill='%23c9973f'>⚙</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(60% 50% at 50% 35%, #33111a, #1c090d);
+    color:#efe3cd;font-family:"Playfair Display",serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+  }
+  svg{width:min(300px,60vw);filter:drop-shadow(0 20px 50px rgba(0,0,0,.6))}
+  #llave404{transform-origin:150px 74px;animation:cuerda 5s linear infinite paused}
+  h1{font-weight:800;font-size:clamp(4rem,14vw,9rem);line-height:1;letter-spacing:.04em}
+  p{font-style:italic;font-size:clamp(1rem,2.6vw,1.4rem);color:#c9973f;max-width:34ch}
+  small{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.2em;color:rgba(239,227,205,.5);text-transform:uppercase}
+  a{font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:#e8c987;text-decoration:none;border:1px solid rgba(201,151,63,.6);padding:12px 26px;margin-top:14px;transition:.3s}
+  a:hover{background:#c9973f;color:#1c090d}
+  @keyframes cuerda{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 300 210" role="img" aria-label="Autómata detenido con la llave de cuerda suelta">
+  <defs>
+    <linearGradient id="lat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c987"/><stop offset="100%" stop-color="#8a5f22"/>
+    </linearGradient>
+    <radialGradient id="porc" cx="42%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#f4ead7"/><stop offset="100%" stop-color="#c9b394"/>
+    </radialGradient>
+  </defs>
+  <!-- cabecita dormida, ladeada -->
+  <g transform="rotate(-8 150 120)">
+    <path d="M86 120 Q86 52 150 52 Q214 52 214 120 L214 146 Q214 200 150 200 Q86 200 86 146 Z" fill="url(#lat)" stroke="#7a5518" stroke-width="2"/>
+    <path d="M100 122 Q100 70 150 70 Q200 70 200 122 L200 144 Q200 188 150 188 Q100 188 100 144 Z" fill="url(#porc)" stroke="#b39a76"/>
+    <!-- ojos cerrados: dos líneas -->
+    <path d="M118 128 q10 8 22 0" fill="none" stroke="#6b4a1a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160 128 q10 8 22 0" fill="none" stroke="#6b4a1a" stroke-width="3" stroke-linecap="round"/>
+    <!-- boquita -->
+    <rect x="132" y="156" width="36" height="14" rx="7" fill="url(#lat)" opacity=".85"/>
+    <line x1="140" y1="163" x2="160" y2="163" stroke="#3a2708" stroke-width="2"/>
+  </g>
+  <!-- llave caída junto a la cabeza -->
+  <g id="llave404" transform="rotate(24 248 150)">
+    <rect x="244" y="128" width="8" height="40" rx="3" fill="url(#lat)"/>
+    <path d="M248 112 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0 M248 100 v24" fill="none" stroke="url(#lat)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M240 168 h16 l-4 10 h-8 Z" fill="url(#lat)"/>
+  </g>
+  <!-- zzz mecánicos -->
+  <g font-family="IBM Plex Mono, monospace" fill="#c9973f" opacity=".8">
+    <text x="216" y="60" font-size="18">⚙</text>
+    <text x="238" y="40" font-size="13">⚙</text>
+    <text x="254" y="26" font-size="9">⚙</text>
+  </g>
+</svg>
+<h1>404</h1>
+<p>A esta página se le acabó la cuerda.</p>
+<small>El conserje vendrá a darle vuelta en cuanto despierte.</small>
+<a href="./">Volver al taller</a>
+</body>
+</html>

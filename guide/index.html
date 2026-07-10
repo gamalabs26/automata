@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía — Cómo se hizo AUTÓMATA (mirada que sigue al cursor + rayos X)</title>
+<meta name="description" content="Proceso creativo y técnico de AUTÓMATA: un busto SVG que sigue tu cursor con la mirada y parpadea, y un retrato con lente de rayos X hecho con máscaras CSS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='84' fill='%23c9973f'>⚙</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--vino:#1c090d;--hueso:#efe3cd;--laton:#c9973f;--laton-claro:#e8c987}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--vino);color:var(--hueso);font-family:"Lora",Georgia,serif;line-height:1.65;font-size:17px}
+  .cont{max-width:860px;margin:0 auto;padding:80px 24px 120px}
+  h1{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.08;margin-bottom:10px}
+  h1 em{font-style:italic;color:var(--laton-claro)}
+  .sub{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.14em;color:rgba(239,227,205,.55);margin-bottom:60px}
+  h2{font-family:"Playfair Display",serif;font-weight:800;font-size:1.8rem;margin:64px 0 16px;padding-top:24px;border-top:1px solid rgba(201,151,63,.3)}
+  h2 span{color:var(--laton);font-style:italic;margin-right:10px}
+  p{margin-bottom:16px;max-width:72ch;color:rgba(239,227,205,.85)}
+  strong{color:var(--hueso)}
+  em{color:var(--laton-claro)}
+  ul{margin:0 0 16px 22px}
+  li{margin-bottom:8px;color:rgba(239,227,205,.85)}
+  code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:rgba(201,151,63,.14);padding:2px 6px;border-radius:3px;color:var(--laton-claro)}
+  pre{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:#12060a;border:1px solid rgba(201,151,63,.25);color:#e6d9bd;padding:22px;border-radius:6px;overflow-x:auto;margin:0 0 20px;line-height:1.6}
+  .volver{display:inline-block;margin-bottom:50px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--laton-claro);text-decoration:none;border:1px solid rgba(201,151,63,.6);padding:10px 22px;transition:.3s}
+  .volver:hover{background:var(--laton);color:var(--vino)}
+  .credito{margin-top:80px;padding-top:24px;border-top:1px solid rgba(201,151,63,.3);color:rgba(239,227,205,.5);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="cont">
+  <a class="volver" href="../">← Volver a AUTÓMATA</a>
+  <h1>La mirada que te sigue<br>y los <em>rayos X</em> del cursor</h1>
+  <p class="sub">Guía técnica del sitio 19/25 · Serie Capacidades Extremas · Claude (Fable 5)</p>
+
+  <h2><span>01</span>La idea</h2>
+  <p>Dos pedidos explícitos del brief: <strong>un personaje que siga tu cursor con la mirada</strong>
+  y <strong>una superficie que se "transparente" justo donde está el mouse</strong>. En vez de un robot
+  futurista, el mundo elegido es una casa restauradora de autómatas victorianos: ahí ambos efectos son
+  literales — un conserje mecánico que te observa desde 1893, y el retrato de una autómata que la luz
+  del taller atraviesa mostrando su relojería. La tecnología nueva contando una historia vieja.</p>
+
+  <h2><span>02</span>Bartolo: anatomía de una mirada SVG</h2>
+  <p>El conserje NO es una imagen: es un <strong>SVG dibujado a mano</strong> (~90 elementos: gradientes
+  de latón y porcelana, remaches, fisura, rejilla de fonógrafo). Lo que lo hace sentir vivo son cuatro
+  sistemas independientes:</p>
+  <pre>mirada:   iris.translate(nx·9, ny·6)      // nx,ny = cursor normalizado −1..1
+cabeza:   rotate(nx·4°) + translate(nx·5)  // gira MENOS que los ojos
+párpados: scaleY 0→1→0 en 130ms            // cada 2.6–6.4s, aleatorio
+llave:    rotación CSS infinita 6s          // la cuerda nunca para</pre>
+  <p>La clave del realismo: <strong>los ojos llegan antes que la cabeza</strong> (9px de recorrido del
+  iris contra 4° del cráneo) y todo pasa por un lerp (<code>g += (t−g)·0.085</code>) — un autómata de
+  1893 no tiene servos rápidos. Cuando nadie mueve el cursor por 3.2s, entra el modo
+  <em>deambular</em>: la mirada barre el salón con dos senoidales lentas desfasadas, buscando visitas.</p>
+
+  <h2><span>03</span>Constanza: el lente de rayos X</h2>
+  <p>El efecto pedido — "que se transparente la máquina justo donde está el cursor" — son
+  <strong>dos fotografías apiladas y una máscara CSS</strong>:</p>
+  <pre>.radio-xray{
+  -webkit-mask-image: radial-gradient(
+     circle 150px at var(--mx) var(--my),
+     #000 0 52%, transparent 78%);
+}
+/* JS: solo actualiza --mx/--my con lerp */</pre>
+  <p>La imagen de rayos X está SIEMPRE encima; la máscara radial la vuelve invisible salvo en un
+  círculo con borde plumeado que persigue al cursor. Cero canvas, cero WebGL: composición pura del
+  navegador a 60fps. Un anillo de latón (<code>.radio-lente</code>) viaja con el punto para que el
+  lente se sienta objeto físico, con su letrero "RAYOS X · 1889".</p>
+
+  <h2><span>04</span>El par de imágenes: dirección de IA en dos pasos</h2>
+  <p>El truco del contenido: <strong>gpt-image-2 en modo EDICIÓN</strong>. Primero se genera el
+  retrato (porcelana agrietada, ojos de cristal ámbar, terciopelo burdeos); luego se le pide editar
+  ESA imagen como "radiografía registrada pixel a pixel: no muevas nada — la porcelana se vuelve
+  translúcida y deja ver el cráneo de latón con engranes". El primer intento giró la pose (inservible
+  para el lente); el segundo, con la instrucción "piensa en el modo rayos X de un videojuego", clavó
+  ojos, nariz y boca en su lugar. El borde plumeado de la máscara perdona los milímetros de deriva.</p>
+
+  <h2><span>05</span>El resto del gabinete</h2>
+  <ul>
+    <li><strong>Fichas de museo:</strong> papel sepia, datos en monoespaciada, y un sello
+    "DESPERTADO" que se estampa al hover (scale 1.6→1 con rebote).</li>
+    <li><strong>Piezas:</strong> pájaro cantor, escribano Jaquet-Droz y bailarina — gpt-image-2 con
+    el mismo candado de mundo (terciopelo burdeos, luz de lámpara, polvo dorado).</li>
+    <li><strong>404:</strong> un autómata dormido con los ojos cerrados y la llave caída —
+    "a esta página se le acabó la cuerda".</li>
+  </ul>
+
+  <h2><span>06</span>Accesibilidad y detalles</h2>
+  <ul>
+    <li><code>prefers-reduced-motion</code>: sin parpadeo ni deambular, mirada sin lerp,
+    y el rayos X cambia a un crossfade simple al hover (sin máscara persiguiendo).</li>
+    <li>Móvil: la mirada sigue tu dedo (touchmove) y el lente también; el busto pasa arriba del texto.</li>
+    <li>Todo el conserje pesa lo que pesa su markup: ~4 KB. Las 6 fotos WebP ≈ 600 KB.</li>
+  </ul>
+
+  <h2><span>07</span>Replícalo</h2>
+  <p>Mirada: normaliza el cursor respecto al centro del personaje, mueve iris más que cabeza,
+  suaviza con lerp y agrega parpadeo aleatorio + modo reposo. Rayos X: dos imágenes registradas
+  (o una editada con IA), la de arriba con <code>mask-image: radial-gradient(circle … at var(--mx)
+  var(--my))</code> y un rAF que solo escribe esas dos variables. El código completo, comentado en
+  español, vive en <code>js/main.js</code>.</p>
+
+  <p class="credito">Casa ficticia de la serie <em>Capacidades Extremas</em> (19/25).
+  Diseño, código, SVG y dirección de arte: <strong>Claude (Fable 5)</strong> de Anthropic ·
+  Fotografías: gpt-image-2 dirigido por Claude · Julio 2026.</p>
+</div>
+</body>
+</html>

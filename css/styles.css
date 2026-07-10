@@ -1,0 +1,214 @@
+/* ============================================================
+   AUTÓMATA — casa restauradora, est. 1889
+   Gabinete victoriano: terciopelo burdeos, latón, porcelana.
+   Playfair Display / Lora / IBM Plex Mono.
+   ============================================================ */
+
+:root{
+  --vino:#1c090d;
+  --vino-2:#2b0e14;
+  --terciopelo:#4a1620;
+  --laton:#c9973f;
+  --laton-claro:#e8c987;
+  --hueso:#efe3cd;
+  --papel:#e9dcc3;
+  --tinta-papel:#3a2b1a;
+  --display:"Playfair Display", Georgia, serif;
+  --cuerpo:"Lora", Georgia, serif;
+  --mono:"IBM Plex Mono", monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--vino);color:var(--hueso)}
+body{font-family:var(--cuerpo);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--laton);color:var(--vino)}
+
+body::after{ /* vaho cálido de lámpara + viñeta */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(55% 40% at 18% 8%, rgba(232,201,135,.08), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(10,3,5,.55) 100%);
+}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- Barra ---------- */
+.barra{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(18px,4vw,48px);
+  background:linear-gradient(rgba(28,9,13,.92), rgba(28,9,13,0));
+}
+.barra-marca{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:.22em}
+.barra-marca span{display:block;font-family:var(--mono);font-size:.55rem;letter-spacing:.34em;color:var(--laton);margin-top:2px}
+.barra-nav{display:flex;gap:26px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(239,227,205,.75)}
+.barra-nav a{position:relative;padding:2px 0}
+.barra-nav a::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:var(--laton);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.barra-nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.barra-cta{
+  font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;
+  border:1px solid rgba(201,151,63,.7);color:var(--laton-claro);
+  padding:10px 22px;border-radius:2px;
+  transition:background .3s,color .3s,box-shadow .3s;
+}
+.barra-cta:hover{background:var(--laton);color:var(--vino);box-shadow:0 0 26px rgba(201,151,63,.35)}
+@media(max-width:768px){.barra-nav{display:none}}
+
+/* ---------- Hero ---------- */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+  gap:clamp(10px,3vw,50px);padding:12vh clamp(18px,5vw,80px) 6vh;
+}
+.kicker{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.26em;color:var(--laton);margin-bottom:22px}
+.kicker.centrado{text-align:center}
+#hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:1.04;letter-spacing:.005em;
+}
+#hero h1 em{font-style:italic;font-weight:500;color:var(--laton-claro)}
+.bajada{margin-top:24px;color:rgba(239,227,205,.75);max-width:46ch;font-size:clamp(.95rem,1.3vw,1.06rem)}
+.hero-nota{margin-top:34px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:rgba(239,227,205,.5);max-width:40ch;line-height:1.8}
+.hero-busto{display:flex;flex-direction:column;align-items:center;gap:16px}
+#busto{width:min(46vh,86%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+#cabeza{transform-origin:210px 320px;will-change:transform}
+#llave{animation:cuerda 6s linear infinite}
+@keyframes cuerda{to{transform:rotate(360deg)}}
+.parpado{transform:scaleY(0);transform-origin:center 203px;will-change:transform}
+.busto-placa{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;color:rgba(239,227,205,.55);
+  border:1px solid rgba(201,151,63,.35);padding:8px 16px;background:rgba(43,14,20,.6);
+}
+
+/* ---------- Radiografía ---------- */
+#radiografia{
+  min-height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;
+  gap:clamp(20px,4vw,70px);padding:14vh clamp(18px,5vw,80px);
+  background:linear-gradient(#160709, var(--vino) 12% 88%, #160709);
+}
+#radiografia h2,.piezas-titulo,#taller h2,#valoracion h2{
+  font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.4vw,3.7rem);line-height:1.06;
+}
+#radiografia h2 em{font-style:italic;font-weight:500;color:var(--laton-claro)}
+.radio-texto p{margin-top:20px;color:rgba(239,227,205,.75);max-width:44ch}
+.radio-texto strong{color:var(--laton-claro)}
+.radio-pista{font-family:var(--mono);font-size:.74rem!important;letter-spacing:.06em;color:rgba(201,151,63,.85)!important;margin-top:30px!important}
+.radio-marco{
+  position:relative;justify-self:center;width:min(440px,92%);
+  border:10px solid #0f0506;outline:1px solid rgba(201,151,63,.5);
+  box-shadow:0 40px 90px rgba(0,0,0,.65), inset 0 0 60px rgba(0,0,0,.4);
+  cursor:none;
+}
+.radio-base{width:100%}
+.radio-xray{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  --mx:-999px;--my:-999px;
+  -webkit-mask-image:radial-gradient(circle 150px at var(--mx) var(--my), #000 0 52%, transparent 78%);
+          mask-image:radial-gradient(circle 150px at var(--mx) var(--my), #000 0 52%, transparent 78%);
+}
+.radio-lente{
+  position:absolute;left:0;top:0;width:210px;height:210px;border-radius:50%;
+  transform:translate(-999px,-999px);
+  opacity:0;transition:opacity .35s;
+  border:1.5px solid rgba(232,201,135,.65);
+  box-shadow:0 0 0 6px rgba(201,151,63,.12), inset 0 0 40px rgba(232,201,135,.12);
+  pointer-events:none;
+}
+.radio-lente::after{
+  content:"RAYOS X · 1889";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.26em;color:rgba(232,201,135,.75);white-space:nowrap;
+}
+.radio-marco figcaption{
+  position:absolute;left:0;right:0;bottom:-52px;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:rgba(239,227,205,.5);text-align:center;
+}
+
+/* ---------- Piezas: fichas de museo ---------- */
+#piezas{padding:18vh clamp(18px,5vw,80px) 14vh}
+.piezas-titulo{text-align:center;margin-bottom:70px}
+.fichas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,38px);max-width:1240px;margin:0 auto}
+.ficha{background:var(--papel);color:var(--tinta-papel);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.ficha figure{position:relative;overflow:hidden;margin:10px 10px 0}
+.ficha img{width:100%;height:320px;object-fit:cover;transition:transform 1s cubic-bezier(.2,.6,.2,1)}
+.ficha:hover img{transform:scale(1.05)}
+.sello{
+  position:absolute;right:14px;top:14px;transform:rotate(8deg) scale(1.6);opacity:0;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-align:center;line-height:1.6;
+  color:#8c1f1f;border:2px solid #8c1f1f;border-radius:50%;padding:16px 10px;
+  background:rgba(233,220,195,.82);
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s;
+}
+.ficha:hover .sello{transform:rotate(-6deg) scale(1);opacity:.92}
+.ficha-datos{padding:20px 22px 26px}
+.ficha-num{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:#8c6a34;margin-bottom:8px}
+.ficha-datos h3{font-family:var(--display);font-weight:800;font-size:1.7rem;margin-bottom:14px}
+.ficha-datos dl{display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(58,43,26,.25);padding-top:12px}
+.ficha-datos dl div{display:grid;grid-template-columns:86px 1fr;font-size:.86rem}
+.ficha-datos dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#8c6a34;padding-top:2px}
+.ficha-nota{margin-top:14px;font-style:italic;font-size:.9rem;color:rgba(58,43,26,.8)}
+@media(max-width:900px){.fichas{grid-template-columns:1fr;max-width:460px}}
+
+/* ---------- Taller ---------- */
+#taller{padding:6vh clamp(18px,5vw,80px) 16vh;display:flex;justify-content:center}
+.taller-int{max-width:720px}
+#taller h2{margin-bottom:44px}
+.reglas{list-style:none;display:flex;flex-direction:column}
+.reglas li{
+  display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:baseline;
+  padding:24px 4px;border-top:1px solid rgba(201,151,63,.25);
+  color:rgba(239,227,205,.78);
+}
+.reglas li:last-child{border-bottom:1px solid rgba(201,151,63,.25)}
+.reglas span{font-family:var(--display);font-style:italic;font-size:2rem;color:var(--laton)}
+.reglas strong{color:var(--hueso)}
+
+/* ---------- Valoración ---------- */
+#valoracion{padding:8vh 18px 18vh;display:flex;justify-content:center}
+.val-card{
+  text-align:center;max-width:600px;padding:56px clamp(24px,5vw,72px);
+  border:1px solid rgba(201,151,63,.4);
+  background:
+    radial-gradient(120% 140% at 50% -30%, rgba(201,151,63,.12), transparent 55%),
+    linear-gradient(160deg, #2e0f15, #1c090d);
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+}
+#valoracion h2{margin-bottom:16px}
+.val-nota{color:rgba(239,227,205,.72);max-width:42ch;margin:0 auto 34px}
+.val-boton{
+  display:inline-block;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.2em;
+  background:var(--laton);color:var(--vino);font-weight:500;
+  padding:16px 36px;border-radius:2px;
+  box-shadow:0 0 34px rgba(201,151,63,.3);
+  transition:transform .3s,box-shadow .3s;
+}
+.val-boton:hover{transform:translateY(-2px);box-shadow:0 0 54px rgba(201,151,63,.5)}
+.val-dir{margin-top:26px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:rgba(239,227,205,.5)}
+
+/* ---------- Pie ---------- */
+.pie{padding:10vh clamp(18px,6vw,90px) 7vh;border-top:1px solid rgba(201,151,63,.2);background:#160709}
+.pie-marca{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:.14em;margin-bottom:22px;color:var(--laton-claro)}
+.pie-nota{color:rgba(239,227,205,.55);font-size:.9rem;line-height:1.85}
+.pie-nota a{color:var(--laton);border-bottom:1px solid rgba(201,151,63,.5)}
+.pie-nota a:hover{background:rgba(201,151,63,.14)}
+
+/* ---------- Móvil ---------- */
+@media(max-width:860px){
+  #hero{grid-template-columns:1fr;padding-top:16vh;text-align:center}
+  .hero-texto{order:2}
+  .hero-busto{order:1}
+  #busto{width:min(60vw,320px)}
+  .bajada,.hero-nota{margin-left:auto;margin-right:auto}
+  #radiografia{grid-template-columns:1fr;text-align:center}
+  .radio-texto p{margin-left:auto;margin-right:auto}
+  .radio-marco{margin-bottom:60px}
+  .radio-marco{cursor:default}
+}
+
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  #llave{animation:none}
+  .ficha img,.sello,.val-boton{transition:none}
+  .radio-xray{-webkit-mask-image:none;mask-image:none;opacity:0}
+  .radio-marco:hover .radio-xray{opacity:1;transition:opacity .6s}
+}
