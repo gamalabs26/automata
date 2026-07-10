@@ -70,12 +70,16 @@ main,header,footer{position:relative;z-index:2}
 #hero h1 em{font-style:italic;font-weight:500;color:var(--laton-claro)}
 .bajada{margin-top:24px;color:rgba(239,227,205,.75);max-width:46ch;font-size:clamp(.95rem,1.3vw,1.06rem)}
 .hero-nota{margin-top:34px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:rgba(239,227,205,.5);max-width:40ch;line-height:1.8}
-.hero-busto{display:flex;flex-direction:column;align-items:center;gap:16px}
-#busto{width:min(46vh,86%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-#cabeza{transform-origin:210px 320px;will-change:transform}
-#llave{animation:cuerda 6s linear infinite}
-@keyframes cuerda{to{transform:rotate(360deg)}}
-.parpado{transform:scaleY(0);transform-origin:center 203px;will-change:transform}
+.hero-busto{display:flex;flex-direction:column;align-items:center;gap:18px}
+#busto{position:relative;width:min(46vh,88%);filter:drop-shadow(0 34px 64px rgba(0,0,0,.62))}
+.busto-base{width:100%;border-radius:5px}
+.iris{
+  position:absolute;top:0;left:0;width:5.4%;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45));will-change:transform;
+  transform:translate(calc(-50% + var(--gx,0px)), calc(-50% + var(--gy,0px)));
+}
+.iris-izq{left:49.1%;top:24.7%;width:5.2%}
+.iris-der{left:62.3%;top:24.3%;width:5.7%}
 .busto-placa{
   font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;color:rgba(239,227,205,.55);
   border:1px solid rgba(201,151,63,.35);padding:8px 16px;background:rgba(43,14,20,.6);

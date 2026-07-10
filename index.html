@@ -35,104 +35,15 @@
       <h1>Devolvemos<br>la cuerda a las<br><em>máquinas que soñaban</em></h1>
       <p class="bajada">Desde 1889 despertamos pájaros cantores, escribanos y bailarinas
       que llevaban un siglo detenidos. Cuatro generaciones de relojeros; la misma mesa.</p>
-      <p class="hero-nota">El conserje te está mirando. Muévete: él no ha dejado de seguirte
-      desde que llegaste.</p>
+      <p class="hero-nota">A Bartolo le estamos reinstalando la mirada.
+      Los iris llegaron esta mañana — muévete y verás que ya te siguen.</p>
     </div>
-    <div class="hero-busto" aria-label="Autómata conserje que sigue tu cursor con la mirada">
-      <svg id="busto" viewBox="0 0 420 520" role="img">
-        <defs>
-          <radialGradient id="fondoVel" cx="50%" cy="42%" r="65%">
-            <stop offset="0%" stop-color="#3d1319"/>
-            <stop offset="100%" stop-color="#1a080b"/>
-          </radialGradient>
-          <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e8c987"/>
-            <stop offset="45%" stop-color="#c9973f"/>
-            <stop offset="100%" stop-color="#8a5f22"/>
-          </linearGradient>
-          <linearGradient id="latonOsc" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a87c33"/>
-            <stop offset="100%" stop-color="#6b4a1a"/>
-          </linearGradient>
-          <radialGradient id="porcelana" cx="42%" cy="34%" r="80%">
-            <stop offset="0%" stop-color="#f4ead7"/>
-            <stop offset="70%" stop-color="#e3d3b8"/>
-            <stop offset="100%" stop-color="#c9b394"/>
-          </radialGradient>
-          <radialGradient id="iris" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#ffd98a"/>
-            <stop offset="55%" stop-color="#d98e2b"/>
-            <stop offset="100%" stop-color="#7a4a10"/>
-          </radialGradient>
-          <radialGradient id="terciopelo" cx="50%" cy="0%" r="120%">
-            <stop offset="0%" stop-color="#5e1b24"/>
-            <stop offset="100%" stop-color="#2e0d12"/>
-          </radialGradient>
-        </defs>
-
-        <circle cx="210" cy="250" r="205" fill="url(#fondoVel)"/>
-
-        <!-- hombros -->
-        <path d="M60 520 Q70 420 150 398 L270 398 Q350 420 360 520 Z" fill="url(#terciopelo)" stroke="#6b2530" stroke-width="1.5"/>
-        <path d="M150 398 L270 398 L262 432 Q210 448 158 432 Z" fill="url(#latonOsc)"/>
-        <circle cx="170" cy="416" r="4" fill="#e8c987"/>
-        <circle cx="250" cy="416" r="4" fill="#e8c987"/>
-
-        <!-- cuello -->
-        <g id="cuello">
-          <rect x="182" y="352" width="56" height="18" rx="9" fill="url(#latonOsc)"/>
-          <rect x="178" y="368" width="64" height="18" rx="9" fill="url(#laton)"/>
-          <rect x="174" y="384" width="72" height="18" rx="9" fill="url(#latonOsc)"/>
-        </g>
-
-        <!-- cabeza (gira siguiendo el cursor) -->
-        <g id="cabeza">
-          <!-- placa trasera -->
-          <path d="M118 210 Q118 96 210 96 Q302 96 302 210 L302 268 Q302 366 210 366 Q118 366 118 268 Z" fill="url(#laton)" stroke="#7a5518" stroke-width="2"/>
-          <!-- orejas: discos -->
-          <g id="orejaIzq"><circle cx="118" cy="240" r="26" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="2"/><circle cx="118" cy="240" r="12" fill="url(#laton)"/><circle cx="118" cy="240" r="3.5" fill="#5c3d12"/></g>
-          <circle cx="302" cy="240" r="26" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="2"/>
-          <circle cx="302" cy="240" r="12" fill="url(#laton)"/>
-          <circle cx="302" cy="240" r="3.5" fill="#5c3d12"/>
-          <!-- llave de cuerda en la sien (gira sola) -->
-          <g id="llave" transform-origin="302 240">
-            <rect x="298" y="196" width="8" height="44" rx="3" fill="#e8c987"/>
-            <path d="M302 176 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M302 162 v28" fill="none" stroke="#e8c987" stroke-width="7" stroke-linecap="round"/>
-          </g>
-          <!-- cara de porcelana -->
-          <path d="M138 216 Q138 122 210 122 Q282 122 282 216 L282 262 Q282 348 210 348 Q138 348 138 262 Z" fill="url(#porcelana)" stroke="#b39a76" stroke-width="1.5"/>
-          <!-- fisura fina de porcelana -->
-          <path d="M162 150 q14 26 6 52 q-6 22 4 38" fill="none" stroke="#b39a76" stroke-width="1" opacity=".55"/>
-          <!-- tornillos de la placa facial -->
-          <circle cx="146" cy="200" r="3" fill="#8a6a3a"/><circle cx="274" cy="200" r="3" fill="#8a6a3a"/>
-          <circle cx="152" cy="308" r="3" fill="#8a6a3a"/><circle cx="268" cy="308" r="3" fill="#8a6a3a"/>
-          <!-- cejas -->
-          <g id="cejas">
-            <rect x="152" y="196" width="46" height="6" rx="3" fill="url(#latonOsc)"/>
-            <rect x="222" y="196" width="46" height="6" rx="3" fill="url(#latonOsc)"/>
-          </g>
-          <!-- ojos -->
-          <g id="ojoIzq">
-            <circle cx="175" cy="232" r="27" fill="#241407" stroke="url(#laton)" stroke-width="5"/>
-            <g class="iris"><circle cx="175" cy="232" r="13" fill="url(#iris)"/><circle cx="175" cy="232" r="5.5" fill="#1c0e02"/><circle cx="171" cy="227" r="3" fill="#fff" opacity=".85"/></g>
-            <rect class="parpado" x="146" y="203" width="58" height="58" rx="29" fill="url(#laton)"/>
-          </g>
-          <g id="ojoDer">
-            <circle cx="245" cy="232" r="27" fill="#241407" stroke="url(#laton)" stroke-width="5"/>
-            <g class="iris"><circle cx="245" cy="232" r="13" fill="url(#iris)"/><circle cx="245" cy="232" r="5.5" fill="#1c0e02"/><circle cx="241" cy="227" r="3" fill="#fff" opacity=".85"/></g>
-            <rect class="parpado" x="216" y="203" width="58" height="58" rx="29" fill="url(#laton)"/>
-          </g>
-          <!-- nariz -->
-          <path d="M210 244 l-8 26 h16 Z" fill="#cdb794" stroke="#b39a76" stroke-width="1"/>
-          <!-- boca: rejilla de fonógrafo -->
-          <g id="boca">
-            <rect x="180" y="292" width="60" height="26" rx="13" fill="url(#latonOsc)" stroke="#7a5518" stroke-width="1.5"/>
-            <line x1="192" y1="299" x2="228" y2="299" stroke="#3a2708" stroke-width="2.5"/>
-            <line x1="188" y1="305" x2="232" y2="305" stroke="#3a2708" stroke-width="2.5"/>
-            <line x1="192" y1="311" x2="228" y2="311" stroke="#3a2708" stroke-width="2.5"/>
-          </g>
-        </g>
-      </svg>
+    <div class="hero-busto" aria-label="Autómata conserje cuyos iris recién instalados siguen tu cursor">
+      <figure class="busto-foto" id="busto">
+        <img class="busto-base" src="assets/bartolo.jpg" alt="Bartolo, autómata mayordomo de porcelana con los ojos de cristal aún vacíos" decoding="async">
+        <img class="iris iris-izq" src="assets/iris.png" alt="" aria-hidden="true">
+        <img class="iris iris-der" src="assets/iris.png" alt="" aria-hidden="true">
+      </figure>
       <p class="busto-placa">CONSERJE Nº 1 · «BARTOLO» · EN SERVICIO DESDE 1893</p>
     </div>
   </section>
